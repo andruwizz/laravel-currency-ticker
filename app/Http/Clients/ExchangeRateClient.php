@@ -2,12 +2,13 @@
 
 namespace App\Http\Clients;
 
+use App\Contracts\Clients\ExchangeRateClientInterface;
 use Illuminate\Http\Client\HttpClientException;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use JsonException;
 
-final class ExchangeRateClient
+final class ExchangeRateClient implements ExchangeRateClientInterface
 {
     private readonly string $baseUrl;
     private readonly string $apiKey;

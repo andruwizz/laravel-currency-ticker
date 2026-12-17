@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'api_layer' => [
+        'api_key' => env('API_LAYER_KEY'),
+        'base_url' => env('API_LAYER_URL'),
+    ],
+
 ];

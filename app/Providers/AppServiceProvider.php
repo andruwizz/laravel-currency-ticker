@@ -3,7 +3,11 @@
 namespace App\Providers;
 
 use App\Contracts\Clients\ExchangeRateClientInterface;
+use App\Contracts\Repositories\RateRepositoryInterface;
+use App\Contracts\Services\RateServiceInterface;
 use App\Http\Clients\ExchangeRateClient;
+use App\Repositories\RateRepository;
+use App\Services\RateService;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -14,7 +18,14 @@ class AppServiceProvider extends ServiceProvider
      * @var array
      */
     public $singletons = [
-        ExchangeRateClientInterface::class => ExchangeRateClient::class
+        // HTTP Clients
+        ExchangeRateClientInterface::class => ExchangeRateClient::class,
+
+        // Repositories
+        RateRepositoryInterface::class => RateRepository::class,
+
+        // Services
+        RateServiceInterface::class => RateService::class
     ];
 
     /**

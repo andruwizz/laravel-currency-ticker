@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[Fillable(['date', 'idr', 'usd', 'aud', 'sgd'])]
-class ExchangeRate extends Model
+class Rate extends Model
 {
     use HasUuids;
     use HasFactory;

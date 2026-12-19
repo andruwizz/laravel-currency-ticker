@@ -2,13 +2,13 @@
 
 namespace Database\Factories;
 
-use App\Models\ExchangeRate;
+use App\Models\Rate;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<ExchangeRate>
+ * @extends Factory<Rate>
  */
-class ExchangeRateFactory extends Factory
+class RateFactory extends Factory
 {
     /**
      * Define the model's default state.

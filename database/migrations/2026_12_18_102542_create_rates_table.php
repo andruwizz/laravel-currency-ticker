@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('exchange_rates', function (Blueprint $table) {
+        Schema::create('rates', function (Blueprint $table) {
             $table->uuid('id');
             $table->date('date');
             $table->decimal('idr', 15, 2);

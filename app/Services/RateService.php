@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Contracts\Clients\ExchangeRateClientInterface;
 use Illuminate\Support\Facades\Cache;
 
-final class ExchangeRateService
+final class RateService
 {
     const CACHE_KEY = 'exchange-rate-usd';
 

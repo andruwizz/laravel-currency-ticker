@@ -3,12 +3,12 @@
 namespace Tests\Unit\Services;
 
 use App\Contracts\Clients\ExchangeRateClientInterface;
-use App\Services\ExchangeRateService;
+use App\Services\RateService;
 use Illuminate\Support\Facades\Cache;
 use Mockery\MockInterface;
 use Tests\TestCase;
 
-class ExchangeRateServiceTest extends TestCase
+class RateServiceTest extends TestCase
 {
     protected function setUp(): void
     {
@@ -31,10 +31,10 @@ class ExchangeRateServiceTest extends TestCase
 
         Cache::shouldReceive('get')
             ->once()
-            ->with(ExchangeRateService::CACHE_KEY)
+            ->with(RateService::CACHE_KEY)
             ->andReturn($expected);
 
-        $service = $this->app->make(ExchangeRateService::class);
+        $service = $this->app->make(RateService::class);
 
         $this->assertSame($expected, $service->getRate());
     }
@@ -55,12 +55,12 @@ class ExchangeRateServiceTest extends TestCase
 
         Cache::shouldReceive('get')
             ->once()
-            ->with(ExchangeRateService::CACHE_KEY)
+            ->with(RateService::CACHE_KEY)
             ->andReturn(null);
 
          Cache::shouldReceive('set')
             ->once()
-            ->with(ExchangeRateService::CACHE_KEY, $expected, 60);
+            ->with(RateService::CACHE_KEY, $expected, 60);
 
         $this->mock(
             ExchangeRateClientInterface::class,
@@ -70,7 +70,7 @@ class ExchangeRateServiceTest extends TestCase
                     ->andReturn($expected)
         );
 
-        $service = $this->app->make(ExchangeRateService::class);
+        $service = $this->app->make(RateService::class);
 
         $this->assertSame($expected, $service->getRate());
     }

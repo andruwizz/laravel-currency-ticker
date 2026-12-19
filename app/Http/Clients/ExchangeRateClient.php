@@ -30,7 +30,7 @@ final class ExchangeRateClient implements ExchangeRateClientInterface
      * 
      * @throws \Illuminate\Http\Client\HttpClientException
      */
-    public final function getLatestRate(): array
+    public function getLatestRate(): array
     {
         $response = $this->dispatchRequest();
         

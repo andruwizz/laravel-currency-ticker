@@ -7,6 +7,7 @@ use App\Contracts\Repositories\RateRepositoryInterface;
 use App\Entity\RateEntity;
 use App\Models\Rate;
 use App\Services\RateService;
+use Illuminate\Support\Facades\Cache;
 use Mockery\MockInterface;
 use Tests\TestCase;
 use Illuminate\Support\Str;
@@ -19,13 +20,13 @@ class RateServiceTest extends TestCase
     }
 
     /**
-     * Test get rate from http client
+     * Test get rate from caches
      * 
      * @return void
      */
-    public function test_get_rate_fetches_from_http_client(): void
+    public function test_get_rate_fetches_from_caches(): void
     {
-        $expected = [
+        $cached = [
             'timestamp' => 1790917745,
             'base' => 'USD',
             'date' => '2026-10-02',
@@ -37,17 +38,59 @@ class RateServiceTest extends TestCase
             ],
         ];
 
+        Cache::shouldReceive('get')
+            ->once()
+            ->with(RateService::CACHE_KEY)
+            ->andReturn($cached);
+
+        $service = $this->app->make(RateService::class);
+
+        $this->assertSame($cached, $service->getRate());
+    }
+
+    /**
+     * Test get rate from repository when cache empty
+     * 
+     * @return void
+     */
+    public function test_get_rate_fetches_from_repository_when_caches_empty(): void
+    {
+        $mockData = [
+            'timestamp' => 1790917745,
+            'base' => 'USD',
+            'date' => '2026-10-02',
+            'rates' => [
+                'IDR' => 15500.00,
+                'USD' => 1.00,
+                'AUD' => 1.00,
+                'SGD' => 1.00,
+            ],
+        ];
+
+        $created = Rate::query()->make($mockData);
+        $created->id = Str::uuid()->toString();
+
+        Cache::shouldReceive('get')
+            ->once()
+            ->with(RateService::CACHE_KEY)
+            ->andReturnNull();
+
+         Cache::shouldReceive('set')
+            ->once()
+            ->with(RateService::CACHE_KEY, $created, 60)
+            ->andReturnTrue();
+        
         $this->mock(
-            ExchangeRateClientInterface::class,
+            RateRepositoryInterface::class,
             fn (MockInterface $mock) =>
-                $mock->shouldReceive('getLatestRate')
+                $mock->shouldReceive('getLatest')
                     ->once()
-                    ->andReturn($expected)
+                    ->andReturn($created)
         );
 
         $service = $this->app->make(RateService::class);
 
-        $this->assertSame($expected, $service->getRate());
+        $this->assertSame($created, $service->getRate());
     }
 
     /**

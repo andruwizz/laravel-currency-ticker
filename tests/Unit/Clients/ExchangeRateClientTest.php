@@ -37,6 +37,7 @@ class ExchangeRateClientTest extends TestCase
                     "base": "EUR",
                     "date": "2026-10-02",
                     "rates": {
+                        "EUR": 0.12537,
                         "USD": 1.12537,
                         "GBP": 0.851832,
                         "JPY": 177.604168

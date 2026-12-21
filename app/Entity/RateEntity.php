@@ -30,6 +30,17 @@ readonly final class RateEntity
      */
     public static function fromArray(array $data): self
     {
+        if (is_array($data['rates'])) {
+            $keys = array_keys($data['rates']);
+            $rates = [];
+            foreach($keys as $key) {
+                $rate = [strtolower($key) => $data['rates'][$key]];
+                $rates = array_merge($rates, $rate);
+            }
+            unset($data['rates']);
+            $data = array_merge($data, $rates);
+        }
+
         $object = new self();
         $object->date = $data['date'];
         $object->idr = $data['idr'];

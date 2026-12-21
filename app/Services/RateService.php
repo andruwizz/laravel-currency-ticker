@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use App\Contracts\Clients\ExchangeRateClientInterface;
+use App\Contracts\Repositories\RateRepositoryInterface;
 use App\Contracts\Services\RateServiceInterface;
+use App\Entity\RateEntity;
 use Illuminate\Support\Facades\Cache;
 use Override;
 
@@ -11,8 +13,10 @@ final class RateService implements RateServiceInterface
 {
     const CACHE_KEY = 'exchange-rate-usd';
 
-    public function __construct(private readonly ExchangeRateClientInterface $exchangeRateClient)
-    {}
+    public function __construct(
+        private readonly ExchangeRateClientInterface $exchangeRateClient,
+        private readonly RateRepositoryInterface $rateRepository
+    ) {}
 
     #[Override]
     public function getRate()
@@ -25,5 +29,14 @@ final class RateService implements RateServiceInterface
         }
 
         return $cached;
+    }
+
+    #[Override]
+    public function createRate(): void
+    {
+        $apiResponse = $this->exchangeRateClient->getLatestRate();
+        $payload = RateEntity::fromArray($apiResponse);
+
+        $this->rateRepository->create($payload);
     }
 }

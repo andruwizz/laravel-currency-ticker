@@ -20,7 +20,7 @@ final class ExchangeRateClient implements ExchangeRateClientInterface
         $this->baseUrl = config('services.api_layer.base_url', '');
         $this->apiKey = config('services.api_layer.api_key', '');
         $this->baseCurrency = 'USD';
-        $this->targetCurrency = 'IDR,AUD,SGD';
+        $this->targetCurrency = 'IDR,USD,AUD,SGD';
     }
 
     /**

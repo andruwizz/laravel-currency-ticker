@@ -21,6 +21,12 @@ final class RateRepository implements RateRepositoryInterface
     }
 
     #[Override]
+    public function getLatest(): ?Rate
+    {
+        return $this->model->query()->latest('date')->first();
+    }
+
+    #[Override]
     public function getById(string $id): ?Rate
     {
         return $this->model->query()->find($id);

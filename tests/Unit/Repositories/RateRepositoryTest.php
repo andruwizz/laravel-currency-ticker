@@ -6,6 +6,7 @@ use App\Entity\RateEntity;
 use App\Models\Rate;
 use App\Repositories\RateRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Collection;
 use Tests\TestCase;
 
 class RateRepositoryTest extends TestCase
@@ -122,5 +123,33 @@ class RateRepositoryTest extends TestCase
         $this->assertSame($payload['rates']['USD'], $result->usd);
         $this->assertSame($payload['rates']['AUD'], $result->aud);
         $this->assertSame($payload['rates']['SGD'], $result->sgd);
+    }
+
+    /**
+     * Test get rate latest
+     * 
+     * @return void
+     */
+    public function test_get_rate_latest(): void
+    {
+        $rates = Rate::factory()
+            ->count(3)
+            ->sequence(
+                ['date' => '2026-10-20'],
+                ['date' => '2026-10-21'],
+                ['date' => '2026-10-22'],
+            )
+            ->create();
+        $repository = $this->app->make(RateRepository::class);
+
+        $result = $repository->getLatest();
+
+        $latest = $rates->last();
+        $this->assertSame($latest->id, $result->id);
+        $this->assertSame($latest->date, $result->date);
+        $this->assertSame($latest->idr, $result->idr);
+        $this->assertSame($latest->usd, $result->usd);
+        $this->assertSame($latest->aud, $result->aud);
+        $this->assertSame($latest->sgd, $result->sgd);
     }
 }

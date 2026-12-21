@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit;
+namespace Tests\Unit\Http\Clients;
 
 use App\Http\Clients\ExchangeRateClient;
 use Illuminate\Http\Client\HttpClientException;

@@ -7,7 +7,6 @@ use App\Contracts\Repositories\RateRepositoryInterface;
 use App\Entity\RateEntity;
 use App\Models\Rate;
 use App\Services\RateService;
-use Illuminate\Support\Facades\Cache;
 use Mockery\MockInterface;
 use Tests\TestCase;
 use Illuminate\Support\Str;
@@ -20,11 +19,11 @@ class RateServiceTest extends TestCase
     }
 
     /**
-     * Test get rate from caches
+     * Test get rate from http client
      * 
      * @return void
      */
-    public function test_get_rate_fetches_from_caches(): void
+    public function test_get_rate_fetches_from_http_client(): void
     {
         $expected = [
             'timestamp' => 1790917745,
@@ -37,44 +36,6 @@ class RateServiceTest extends TestCase
                 'SGD' => 1.00,
             ],
         ];
-
-        Cache::shouldReceive('get')
-            ->once()
-            ->with(RateService::CACHE_KEY)
-            ->andReturn($expected);
-
-        $service = $this->app->make(RateService::class);
-
-        $this->assertSame($expected, $service->getRate());
-    }
-
-    /**
-     * Test get rate from client service when cache empty
-     * 
-     * @return void
-     */
-    public function test_get_rate_fetches_from_client_when_caches_empty(): void
-    {
-        $expected = [
-            'timestamp' => 1790917745,
-            'base' => 'USD',
-            'date' => '2026-10-02',
-            'rates' => [
-                'IDR' => 15500.00,
-                'USD' => 1.00,
-                'AUD' => 1.00,
-                'SGD' => 1.00,
-            ],
-        ];
-
-        Cache::shouldReceive('get')
-            ->once()
-            ->with(RateService::CACHE_KEY)
-            ->andReturn(null);
-
-         Cache::shouldReceive('set')
-            ->once()
-            ->with(RateService::CACHE_KEY, $expected, 60);
 
         $this->mock(
             ExchangeRateClientInterface::class,

@@ -4,7 +4,6 @@ namespace App\Entity;
 
 readonly final class RateEntity
 {
-    public string $id;
     public string $date;
     public float $idr;
     public float $usd;

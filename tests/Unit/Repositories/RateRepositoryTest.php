@@ -46,4 +46,81 @@ class RateRepositoryTest extends TestCase
         $this->assertSame($payload['rates']['AUD'], $created->aud);
         $this->assertSame($payload['rates']['SGD'], $created->sgd);
     }
+
+    /**
+     * Test get rate date by id
+     * 
+     * @return void
+     */
+    public function test_get_rate_by_id(): void
+    {
+        $rate = Rate::factory()->create();
+
+        $repository = $this->app->make(RateRepository::class);
+
+        $result = $repository->getById($rate->id);
+
+        $this->assertNotNull($result);
+        $this->assertSame($rate->id, $result->id);
+        $this->assertSame($rate->date, $result->date);
+        $this->assertSame($rate->idr, $result->idr);
+        $this->assertSame($rate->usd, $result->usd);
+        $this->assertSame($rate->aud, $result->aud);
+        $this->assertSame($rate->sgd, $result->sgd);
+    }
+
+    /**
+     * Test get rate date by date
+     * 
+     * @return void
+     */
+    public function test_get_rate_by_date(): void
+    {
+        $rate = Rate::factory()->create();
+
+        $repository = $this->app->make(RateRepository::class);
+
+        $result = $repository->getByDate($rate->date);
+
+        $this->assertNotNull($result);
+        $this->assertSame($rate->id, $result->id);
+        $this->assertSame($rate->date, $result->date);
+        $this->assertSame($rate->idr, $result->idr);
+        $this->assertSame($rate->usd, $result->usd);
+        $this->assertSame($rate->aud, $result->aud);
+        $this->assertSame($rate->sgd, $result->sgd);
+    }
+
+    /**
+     * Test update rate by id
+     * 
+     * @return void
+     */
+    public function test_update_rate_by_id(): void
+    {
+        $rate = Rate::factory()->create();
+        $payload = [
+            'date' => '2026-10-02',
+            'rates' => [
+                'IDR' => 15500.02,
+                'USD' => 1.02,
+                'AUD' => 1.02,
+                'SGD' => 1.02,
+            ]
+        ];
+
+        $data = RateEntity::fromArray($payload);
+
+        $repository = $this->app->make(RateRepository::class);
+
+        $result = $repository->updateById($rate->id, $data);
+
+        $this->assertNotNull($result);
+        $this->assertSame($rate->id, $result->id);
+        $this->assertSame($payload['date'], $result->date);
+        $this->assertSame($payload['rates']['IDR'], $result->idr);
+        $this->assertSame($payload['rates']['USD'], $result->usd);
+        $this->assertSame($payload['rates']['AUD'], $result->aud);
+        $this->assertSame($payload['rates']['SGD'], $result->sgd);
+    }
 }

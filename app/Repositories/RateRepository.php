@@ -19,4 +19,24 @@ final class RateRepository implements RateRepositoryInterface
     {
         return $this->model->query()->create($data->toArray());
     }
+
+    #[Override]
+    public function getById(string $id): ?Rate
+    {
+        return $this->model->query()->find($id);
+    }
+
+    #[Override]
+    public function getByDate(string $date): ?Rate
+    {
+        return $this->model->query()->where('date', $date)->first();
+    }
+
+    #[Override]
+    public function updateById(string $id, RateEntity $rateEntity): ?Rate
+    {
+        $this->model->query()->where('id', $id)->update($rateEntity->toArray());
+
+        return $this->getById($id);
+    }
 }

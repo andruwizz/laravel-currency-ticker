@@ -26,17 +26,22 @@ class RateRepositoryTest extends TestCase
     {
         $payload = [
             'date' => '2026-10-02',
-            'idr' => 15500,
-            'usd' => 1,
-            'aud' => 1,
-            'sgd' => 1,
+            'idr' => 15500.00,
+            'usd' => 1.00,
+            'aud' => 1.00,
+            'sgd' => 1.00,
         ];
 
         $data = RateEntity::fromArray($payload);
 
         $repository = $this->app->make(RateRepository::class);
-        $repository->create($data);
+        $created = $repository->create($data);
 
         $this->assertDatabaseCount(Rate::class, 1);
+        $this->assertSame($payload['date'], $created->date);
+        $this->assertSame($payload['idr'], $created->idr);
+        $this->assertSame($payload['usd'], $created->usd);
+        $this->assertSame($payload['aud'], $created->aud);
+        $this->assertSame($payload['sgd'], $created->sgd);
     }
 }

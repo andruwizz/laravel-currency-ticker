@@ -54,7 +54,7 @@ final class ExchangeRateClient implements ExchangeRateClientInterface
             ->withQueryParameters([
                 'access_key' => $this->apiKey,
                 'base' => $this->baseCurrency,
-                'symbols' => explode(",", $this->targetCurrency)
+                'symbols' => $this->targetCurrency,
             ])
             ->timeout(5)
             ->get('/latest');

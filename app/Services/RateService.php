@@ -37,6 +37,13 @@ final class RateService implements RateServiceInterface
         $apiResponse = $this->exchangeRateClient->getLatestRate();
         $payload = RateEntity::fromArray($apiResponse);
 
-        $this->rateRepository->create($payload);
+        $rate = $this->rateRepository->getByDate($payload->date);
+        if (empty($rate)) {
+            $this->rateRepository->create($payload);
+
+            return;
+        }
+
+        $this->rateRepository->updateById($rate->id, $payload);
     }
 }

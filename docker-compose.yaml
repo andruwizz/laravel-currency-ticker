@@ -18,6 +18,12 @@ services:
     ports:
       - "5173:5173"
 
+  queue:
+    extends:
+      service: app
+    command: php artisan queue:work --tries=3 --timeout=60
+    restart: unless-stopped
+    
   app:
     build:
       context: .

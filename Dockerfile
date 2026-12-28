@@ -48,7 +48,8 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
 
 # Create a non-root user matching your host UID/GID
 RUN groupadd -g ${GID} laravel \
-    && useradd -u ${UID} -g laravel -m -s /bin/bash laravel
+    && useradd -u ${UID} -g laravel -m -s /bin/bash laravel \
+    && chown -R laravel:laravel "${COREPACK_HOME}"
 
 WORKDIR /var/www/html
 

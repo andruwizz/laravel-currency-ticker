@@ -1,4 +1,23 @@
 services:
+  reverb:
+    extends:
+      service: app
+    command: php artisan reverb:start --host=0.0.0.0 --port=8080
+    ports:
+      - "8080:8080"
+
+  scheduler:
+    extends:
+      service: app
+    command: php artisan schedule:work
+
+  vite:
+    extends:
+      service: app
+    command: pnpm run dev
+    ports:
+      - "5173:5173"
+
   app:
     build:
       context: .

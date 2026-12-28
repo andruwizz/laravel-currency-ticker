@@ -24,6 +24,6 @@ return Application::configure(basePath: dirname(__DIR__))
         );
     })
     ->withSchedule(function (Schedule $schedule): void {
-        $schedule->call(UpdateRate::class)->everyMinute();
+        $schedule->command(UpdateRate::class)->everyMinute();
     })
     ->create();

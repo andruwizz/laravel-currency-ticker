@@ -6,6 +6,7 @@ use App\Contracts\Clients\ExchangeRateClientInterface;
 use App\Contracts\Repositories\RateRepositoryInterface;
 use App\Contracts\Services\RateServiceInterface;
 use App\Entity\RateEntity;
+use App\Events\RateUpdated;
 use Illuminate\Support\Facades\Cache;
 use Override;
 
@@ -36,14 +37,13 @@ final class RateService implements RateServiceInterface
     {
         $apiResponse = $this->exchangeRateClient->getLatestRate();
         $payload = RateEntity::fromArray($apiResponse);
+        $existing = $this->rateRepository->getByDate($payload->date);
 
-        $rate = $this->rateRepository->getByDate($payload->date);
-        if (empty($rate)) {
-            $this->rateRepository->create($payload);
-
-            return;
-        }
-
-        $this->rateRepository->updateById($rate->id, $payload);
+        $rate = empty($existing)
+            ? $this->rateRepository->create($payload)
+            : $this->rateRepository->updateById($existing->id, $payload);
+        
+        Cache::forget(self::CACHE_KEY);
+        RateUpdated::dispatch($rate);
     }
 }

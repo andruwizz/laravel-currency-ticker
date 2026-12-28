@@ -79,7 +79,7 @@ final class ExchangeRateClient implements ExchangeRateClientInterface
             'timestamp' => $res->timestamp,
             'base' => $res->base,
             'date' => $res->date,
-            'rates' => $res->rates,
+            'rates' => (array) $res->rates,
         ];
     }
 }

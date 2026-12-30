@@ -160,6 +160,7 @@ VITE_REVERB_HOST=localhost
    ```bash
    docker compose build --build-arg UID=$(id -u) --build-arg GID=$(id -g)
    ```
+   The build arguments are for Linux. On macOS and Windows, run `docker compose build` instead.
 
 2. Install dependencies and generate the application key:
    ```bash
@@ -282,13 +283,15 @@ The `API_LAYER_URL` in `.env.example` is a placeholder. Use a service that follo
 
 ## Error Handling
 
-| Situation                   | Result                                                 |
-|:----------------------------|:-------------------------------------------------------|
-| API returns a `4xx` status  | `HttpClientException` with the message `Client Error!` |
-| API returns a `5xx` status  | `HttpClientException` with the message `Server Error!` |
-| API returns invalid JSON    | `JsonException`                                        |
-| Broadcast job keeps failing | Recorded in `failed_jobs` after 3 attempts             |
-| No rate stored yet          | The page shows "Waiting for the first rate…"           |
+| Situation                                            | Result                                                 |
+|:-----------------------------------------------------|:-------------------------------------------------------|
+| API is unreachable or times out                      | `ConnectionException`                                  |
+| API returns a `4xx` status                           | `HttpClientException` with the message `Client Error!` |
+| API returns a `5xx` status                           | `HttpClientException` with the message `Server Error!` |
+| API returns invalid JSON                             | `JsonException`                                        |
+| API returns `2xx` with an error body or missing data | `ErrorException`                                       |
+| Broadcast job keeps failing                          | Recorded in `failed_jobs` after 3 attempts             |
+| No rate stored yet                                   | The page shows "Waiting for the first rate…"           |
 
 When a fetch fails, nothing is stored or broadcast, and the next scheduled run tries again. Application errors are logged to `storage/logs/laravel.log`.
 

@@ -25,8 +25,9 @@ final class RateService implements RateServiceInterface
         $cached = Cache::get(self::CACHE_KEY);
         if (empty($cached)) {
             $rates = $this->rateRepository->getLatest();
-            $data = $rates->only(['date', 'idr', 'usd', 'aud', 'sgd']);
+            $data = $rates?->only(['date', 'idr', 'usd', 'aud', 'sgd']);
             Cache::set(self::CACHE_KEY, $data, 60);
+
             return $data;
         }
 
@@ -43,7 +44,7 @@ final class RateService implements RateServiceInterface
         $rate = empty($existing)
             ? $this->rateRepository->create($payload)
             : $this->rateRepository->updateById($existing->id, $payload);
-        
+
         Cache::forget(self::CACHE_KEY);
         RateUpdated::dispatch($rate);
     }

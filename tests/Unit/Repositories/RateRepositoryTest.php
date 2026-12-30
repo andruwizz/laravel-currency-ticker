@@ -6,7 +6,6 @@ use App\Entity\RateEntity;
 use App\Models\Rate;
 use App\Repositories\RateRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Collection;
 use Tests\TestCase;
 
 class RateRepositoryTest extends TestCase

@@ -21,7 +21,7 @@ A real-time exchange rate ticker built with [Laravel 13](https://laravel.com/), 
 - **Frontend**: [Inertia](https://inertiajs.com/) (3), [Svelte](https://svelte.dev/) (5), [Laravel Echo](https://github.com/laravel/echo) (2)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) (4)
 - **Build Tool**: [Vite](https://vite.dev/) (8), with [pnpm](https://pnpm.io/) on Node.js 22
-- **Database**: [MySQL](https://www.mysql.com/) (8.0)
+- **Database**: [MySQL](https://www.mysql.com/) (8.4)
 - **Cache & Queue**: [Redis](https://redis.io/)
 - **Testing**: [PHPUnit](https://phpunit.de/) (12), [Mockery](https://github.com/mockery/mockery)
 
@@ -246,14 +246,14 @@ The schedule is defined in `bootstrap/app.php`. Running every minute makes about
   ```json
   {
     "date": "2026-12-29",
-    "idr": "16250.00",
-    "usd": "1.00",
-    "aud": "1.52",
-    "sgd": "1.34"
+    "idr": "16250.000000",
+    "usd": "1.000000",
+    "aud": "1.520000",
+    "sgd": "1.340000"
   }
   ```
 
-Rates are stored with two decimal places.
+Rates are stored with six decimal places.
 
 ## External API
 
@@ -304,3 +304,7 @@ docker compose exec app php artisan test
 ```
 
 Tests use an in-memory SQLite database and fake or mock the external API, so no API key is needed. They cover the exchange rate client, the repository and the service. The page route and the broadcast event have no dedicated tests.
+
+## License
+
+Released under the [MIT License](LICENSE).

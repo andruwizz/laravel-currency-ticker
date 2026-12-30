@@ -43,18 +43,17 @@ class ExchangeRateClientTest extends TestCase
                         "JPY": 177.604168
                     }
                 }
-            ', Response::HTTP_OK)
+            ', Response::HTTP_OK),
         ]);
 
-        $client = new ExchangeRateClient();
+        $client = new ExchangeRateClient;
         $result = $client->getLatestRate();
 
         $this->assertSame(1790917745, $result['timestamp']);
         $this->assertSame('EUR', $result['base']);
         $this->assertSame('2026-10-02', $result['date']);
 
-         Http::assertSent(fn (Request $request) =>
-            str_starts_with($request->url(), 'https://api.example.com/latest')
+        Http::assertSent(fn (Request $request) => str_starts_with($request->url(), 'https://api.example.com/latest')
         );
     }
 
@@ -72,7 +71,7 @@ class ExchangeRateClientTest extends TestCase
         $this->expectException(HttpClientException::class);
         $this->expectExceptionMessage('Client Error!');
 
-        (new ExchangeRateClient())->getLatestRate();
+        (new ExchangeRateClient)->getLatestRate();
     }
 
     /**
@@ -89,6 +88,26 @@ class ExchangeRateClientTest extends TestCase
         $this->expectException(HttpClientException::class);
         $this->expectExceptionMessage('Server Error!');
 
-        (new ExchangeRateClient())->getLatestRate();
+        (new ExchangeRateClient)->getLatestRate();
+    }
+
+    /**
+     * Test missing API settings fail as a request error, not a TypeError
+     * 
+     * @return void
+     */
+    public function test_get_latest_rate_throws_client_error_when_api_settings_are_missing(): void
+    {
+        Config::set('services.api_layer.base_url', null);
+        Config::set('services.api_layer.api_key', null);
+
+        Http::fake([
+            '*' => Http::response(['message' => 'Unauthorized'], Response::HTTP_UNAUTHORIZED),
+        ]);
+
+        $this->expectException(HttpClientException::class);
+        $this->expectExceptionMessage('Client Error!');
+
+        (new ExchangeRateClient)->getLatestRate();
     }
 }

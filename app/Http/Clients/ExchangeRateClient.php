@@ -11,14 +11,17 @@ use JsonException;
 final class ExchangeRateClient implements ExchangeRateClientInterface
 {
     private readonly string $baseUrl;
+
     private readonly string $apiKey;
+
     private readonly string $baseCurrency;
+
     private readonly string $targetCurrency;
 
     public function __construct()
     {
-        $this->baseUrl = config('services.api_layer.base_url', '');
-        $this->apiKey = config('services.api_layer.api_key', '');
+        $this->baseUrl = (string) config('services.api_layer.base_url');
+        $this->apiKey = (string) config('services.api_layer.api_key');
         $this->baseCurrency = 'USD';
         $this->targetCurrency = 'IDR,USD,AUD,SGD';
     }
@@ -33,11 +36,11 @@ final class ExchangeRateClient implements ExchangeRateClientInterface
     public function getLatestRate(): array
     {
         $response = $this->dispatchRequest();
-        
-        return match(true) {
+
+        return match (true) {
             $response->successful() => $this->handleSuccessResponse($response),
-            $response->clientError() => throw new HttpClientException("Client Error!"),
-            $response->serverError() => throw new HttpClientException("Server Error!"),
+            $response->clientError() => throw new HttpClientException('Client Error!'),
+            $response->serverError() => throw new HttpClientException('Server Error!'),
         };
     }
 
@@ -72,7 +75,7 @@ final class ExchangeRateClient implements ExchangeRateClientInterface
     {
         $res = json_decode($response->body(), false);
         if (is_null($res)) {
-            throw new JsonException("Failed to decode JSON!");
+            throw new JsonException('Failed to decode JSON!');
         }
 
         return [

@@ -5,9 +5,11 @@ namespace Tests\Unit\Services;
 use App\Contracts\Clients\ExchangeRateClientInterface;
 use App\Contracts\Repositories\RateRepositoryInterface;
 use App\Entity\RateEntity;
+use App\Events\RateUpdated;
 use App\Models\Rate;
 use App\Services\RateService;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Event;
 use Mockery\MockInterface;
 use Tests\TestCase;
 use Illuminate\Support\Str;
@@ -139,6 +141,8 @@ class RateServiceTest extends TestCase
             }
         );
 
+        Event::fake([RateUpdated::class]);
+
         $service = $this->app->make(RateService::class);
 
         $service->createRate();
@@ -212,15 +216,17 @@ class RateServiceTest extends TestCase
             }
         );
 
+        Event::fake([RateUpdated::class]);
+
         $service = $this->app->make(RateService::class);
 
         $service->createRate();
 
-        $this->assertNotNull($created->id);
-        $this->assertSame($apiResponse2['date'], $created->date);
-        $this->assertSame($apiResponse2['rates']['IDR'], $created->idr);
-        $this->assertSame($apiResponse2['rates']['USD'], $created->usd);
-        $this->assertSame($apiResponse2['rates']['AUD'], $created->aud);
-        $this->assertSame($apiResponse2['rates']['SGD'], $created->sgd);
+        $this->assertNotNull($updated->id);
+        $this->assertSame($apiResponse2['date'], $updated->date);
+        $this->assertSame($apiResponse2['rates']['IDR'], $updated->idr);
+        $this->assertSame($apiResponse2['rates']['USD'], $updated->usd);
+        $this->assertSame($apiResponse2['rates']['AUD'], $updated->aud);
+        $this->assertSame($apiResponse2['rates']['SGD'], $updated->sgd);
     }
 }

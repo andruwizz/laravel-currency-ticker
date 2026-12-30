@@ -6,6 +6,6 @@ use App\Models\Rate;
 
 interface RateServiceInterface
 {
-    public function getRate();
+    public function getRate(): ?array;
     public function createRate(): void;
 }

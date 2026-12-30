@@ -71,6 +71,7 @@ class RateServiceTest extends TestCase
 
         $created = Rate::query()->make($mockData);
         $created->id = Str::uuid()->toString();
+        $expected = $created->only(['date', 'idr', 'usd', 'aud', 'sgd']);
 
         Cache::shouldReceive('get')
             ->once()
@@ -79,7 +80,7 @@ class RateServiceTest extends TestCase
 
          Cache::shouldReceive('set')
             ->once()
-            ->with(RateService::CACHE_KEY, $created, 60)
+            ->with(RateService::CACHE_KEY, $expected, 60)
             ->andReturnTrue();
         
         $this->mock(
@@ -92,7 +93,7 @@ class RateServiceTest extends TestCase
 
         $service = $this->app->make(RateService::class);
 
-        $this->assertSame($created, $service->getRate());
+        $this->assertSame($expected, $service->getRate());
     }
 
     /**

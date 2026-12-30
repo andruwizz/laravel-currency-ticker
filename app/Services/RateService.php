@@ -20,13 +20,14 @@ final class RateService implements RateServiceInterface
     ) {}
 
     #[Override]
-    public function getRate()
+    public function getRate(): ?array
     {
         $cached = Cache::get(self::CACHE_KEY);
         if (empty($cached)) {
             $rates = $this->rateRepository->getLatest();
-            Cache::set(self::CACHE_KEY, $rates, 60);
-            return $rates;
+            $data = $rates->only(['date', 'idr', 'usd', 'aud', 'sgd']);
+            Cache::set(self::CACHE_KEY, $data, 60);
+            return $data;
         }
 
         return $cached;

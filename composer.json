@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "andruwizz/laravel-currency-ticker",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "A real-time exchange rate ticker built with Laravel, Reverb, Inertia and Svelte.",
+    "keywords": ["laravel", "reverb", "exchange-rate", "currency"],
     "license": "MIT",
     "require": {
         "php": "^8.3",
@@ -40,8 +40,8 @@
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php artisan key:generate",
             "@php artisan migrate --force",
-            "npm install --ignore-scripts",
-            "npm run build"
+            "pnpm install --ignore-scripts",
+            "pnpm run build"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",

@@ -5,6 +5,7 @@ namespace Tests\Unit\Repositories;
 use App\Entity\RateEntity;
 use App\Models\Rate;
 use App\Repositories\RateRepository;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -45,6 +46,31 @@ class RateRepositoryTest extends TestCase
         $this->assertSame($payload['rates']['USD'], $created->usd);
         $this->assertSame($payload['rates']['AUD'], $created->aud);
         $this->assertSame($payload['rates']['SGD'], $created->sgd);
+    }
+
+    /**
+     * Test create rejects a second rate for the same date
+     * 
+     * @return void
+     */
+    public function test_create_rate_rejects_duplicate_date(): void
+    {
+        Rate::factory()->create(['date' => '2026-10-02']);
+        $data = RateEntity::fromArray([
+            'date' => '2026-10-02',
+            'rates' => [
+                'IDR' => 15500.00,
+                'USD' => 1.00,
+                'AUD' => 1.00,
+                'SGD' => 1.00,
+            ]
+        ]);
+
+        $repository = $this->app->make(RateRepository::class);
+
+        $this->expectException(UniqueConstraintViolationException::class);
+
+        $repository->create($data);
     }
 
     /**

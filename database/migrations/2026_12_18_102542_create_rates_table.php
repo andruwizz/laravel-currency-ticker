@@ -12,12 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('rates', function (Blueprint $table) {
-            $table->uuid('id');
-            $table->date('date');
-            $table->decimal('idr', 15, 2);
-            $table->decimal('usd', 15, 2);
-            $table->decimal('aud', 15, 2);
-            $table->decimal('sgd', 15, 2);
+            $table->uuid('id')->primary();
+            $table->date('date')->unique();
+            $table->decimal('idr', 18, 6);
+            $table->decimal('usd', 18, 6);
+            $table->decimal('aud', 18, 6);
+            $table->decimal('sgd', 18, 6);
             $table->timestamps();
         });
     }
